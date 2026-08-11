@@ -32,8 +32,18 @@ function getNotificationById(id,callback){
         callback(null,result);
     });
 }
+function deleteNotificationById(id,callback){
+    const query = `DELETE FROM notification WHERE id = ?`;
+    db.query(query,[id],(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result);
+    });
+}
 module.exports={
     createNotification,
     getAllNotifications,
-    getNotificationById
+    getNotificationById,
+    deleteNotificationById
 };

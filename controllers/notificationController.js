@@ -19,6 +19,7 @@ function createNotification(req,res){
     )
 
 }
+
 function getAllNotifications(req,res){
     notificationModel.getAllNotifications((err,result)=>{
         if(err){
@@ -30,7 +31,44 @@ function getAllNotifications(req,res){
     });
 }
 
+function getNotificationById(req,res){
+    const id = req.params.id;
+    notificationModel.getNotificationById(id,(err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Error fetching notification"
+            });
+        }
+        if(result.length===0){
+            return res.status(404).json({
+                message:"Notification not found"
+            });
+        }
+        res.status(200).json(result[0]);
+
+    });
+}
+function deleteNotificationById(req,res){
+    const id = req.params.id;
+    notificationModel.deleteNotificationById(id,(err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to delete notification"
+            });
+        }
+        if(result.affectedRows===0){
+            return res.status(404).json({
+                message:"Notification not found"
+            });
+        }
+        res.status(200).json({
+            message:"Notification deleted successfully"
+        });
+    });
+}
 module.exports = {
     createNotification,
-    getAllNotifications
+    getAllNotifications,
+    getNotificationById,
+    deleteNotificationById
 };

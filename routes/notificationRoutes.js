@@ -6,10 +6,12 @@ router.get("/",(req,res)=>{
     res.send("Welcome to Notification Service API");
 });
 
-router.post("/notifications",(req,res)=>{
-    res.send("Notification received");
-});
+router.post("/notifications",notificationController.createNotification);
 
 router.get("/notifications",notificationController.getAllNotifications);
+
+router.get("/notifications/:id",notificationController.getNotificationById);
+
+router.delete("/notifications/:id",notificationController.deleteNotificationById)
 
 module.exports = router;
