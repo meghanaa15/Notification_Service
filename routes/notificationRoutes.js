@@ -12,6 +12,8 @@ router.get("/notifications",notificationController.getAllNotifications);
 
 router.get("/notifications/:id",notificationController.getNotificationById);
 
-router.delete("/notifications/:id",notificationController.deleteNotificationById)
+router.delete("/notifications/:id",notificationController.deleteNotificationById);
+
+router.patch("/notifications/:id/read", notificationController.markNotificationAsRead);
 
 module.exports = router;

@@ -1,7 +1,7 @@
 const db =  require("../config/db");
 function createNotification(recipient_id,title,message,type,callback){
-    const query = `INSERT INTO notification(recipient_id,title,message,type) 
-    VALUES(? , ?)
+    const query = `INSERT INTO notifications(recipient_id,title,message,type) 
+    VALUES(?,?,?,?)
     `;
     db.query(query,[recipient_id,title,message,type],(err,result)=>{
         if(err){
@@ -12,7 +12,7 @@ function createNotification(recipient_id,title,message,type,callback){
 }
 
 function getAllNotifications(callback){
-         const query = `SELECT * FROM notification`;
+         const query = `SELECT * FROM notifications`;
          db.query(query,(err,result)=>{
             if(err){
                 return callback(err,null);
@@ -23,7 +23,7 @@ function getAllNotifications(callback){
 }
 
 function getNotificationById(id,callback){
-    const query =`SELECT * FROM notification WHERE id = ?`;
+    const query =`SELECT * FROM notifications WHERE id = ?`;
     db.query(query,[id],(err,result)=>{
         if(err){
             return callback(err,null);
@@ -32,7 +32,7 @@ function getNotificationById(id,callback){
     });
 }
 function deleteNotificationById(id,callback){
-    const query = `DELETE FROM notification WHERE id = ?`;
+    const query = `DELETE FROM notifications WHERE id = ?`;
     db.query(query,[id],(err,result)=>{
         if(err){
             return callback(err,null);

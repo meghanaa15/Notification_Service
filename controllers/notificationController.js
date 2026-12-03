@@ -1,9 +1,11 @@
 const notificationModel = require("../models/notificationModel");
 function createNotification(req,res){
-    const {title,message} = req.body;
+    const {recipient_id,title,message,type} = req.body;
     notificationModel.createNotification(
+        recipient_id,
         title,
         message,
+        type,
         (err,result)=>{
             if(err){
                 return res.status(500).json({
@@ -66,9 +68,34 @@ function deleteNotificationById(req,res){
         });
     });
 }
+
+function markNotificationAsRead(req,res){
+    const id = req.params.id;
+
+    notificationModel.markNotificationAsRead(id,(err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to mark notification as read"
+            });
+        }
+
+        if(result.affectedRows===0){
+            return res.status(404).json({
+                message:"Notification not found"
+            });
+
+        }
+        res.status(200).json({
+            message:"Notification marked as read successfully"
+        });
+
+    });
+
+}
 module.exports = {
     createNotification,
     getAllNotifications,
     getNotificationById,
-    deleteNotificationById
+    deleteNotificationById,
+    markNotificationAsRead
 };
