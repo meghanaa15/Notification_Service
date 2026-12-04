@@ -92,10 +92,34 @@ function markNotificationAsRead(req,res){
     });
 
 }
+
+function getUnreadNotifications(req,res){
+    notificationModel.getUnreadNotifications((err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to fetch unread notifications"
+            });
+        }
+        res.status(200).json(result);
+    });
+}
+
+function getReadNotifications(req,res){
+    notificationModel.getReadNotifications((err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to fetch read notifications"
+            });
+        }
+        res.status(200).json(result);
+    });
+}
 module.exports = {
     createNotification,
     getAllNotifications,
     getNotificationById,
     deleteNotificationById,
-    markNotificationAsRead
+    markNotificationAsRead,
+    getUnreadNotifications,
+    getReadNotifications
 };

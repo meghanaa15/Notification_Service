@@ -50,10 +50,34 @@ function markNotificationAsRead(id,callback){
         callback(null,result);
     });
 }
+
+function getUnreadNotifications(callback){
+    const query = `SELECT * FROM notifications WHERE is_read = 0`;
+    db.query(query,(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result);
+
+    });
+
+}
+
+function getReadNotifications(callback){
+    const query = `SELECT * FROM notifications WHERE is_read = 1`;
+    db.query(query,(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result);
+    });
+}
 module.exports={
     createNotification,
     getAllNotifications,
     getNotificationById,
     deleteNotificationById,
-    markNotificationAsRead
+    markNotificationAsRead,
+    getUnreadNotifications,
+    getReadNotifications
 };

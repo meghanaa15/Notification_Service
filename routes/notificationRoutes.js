@@ -10,10 +10,15 @@ router.post("/notifications",notificationController.createNotification);
 
 router.get("/notifications",notificationController.getAllNotifications);
 
+router.get("/notifications/unread",notificationController.getUnreadNotifications);
+
+router.get("/notifications/read",notificationController.getReadNotifications);
+
 router.get("/notifications/:id",notificationController.getNotificationById);
 
 router.delete("/notifications/:id",notificationController.deleteNotificationById);
 
 router.patch("/notifications/:id/read", notificationController.markNotificationAsRead);
+
 
 module.exports = router;
