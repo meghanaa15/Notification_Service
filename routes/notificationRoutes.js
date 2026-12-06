@@ -8,11 +8,15 @@ router.get("/",(req,res)=>{
 
 router.post("/notifications",notificationController.createNotification);
 
+router.put("/notifications/:id",notificationController.updateNotification);
+
 router.get("/notifications",notificationController.getAllNotifications);
 
 router.get("/notifications/unread",notificationController.getUnreadNotifications);
 
 router.get("/notifications/read",notificationController.getReadNotifications);
+
+router.get("/notifications/type/:type",notificationController.getNotificationsByType);
 
 router.get("/notifications/:id",notificationController.getNotificationById);
 

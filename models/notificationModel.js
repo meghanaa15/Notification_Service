@@ -72,6 +72,27 @@ function getReadNotifications(callback){
         callback(null,result);
     });
 }
+
+function updateNotification(id,title,message,type,callback){
+    const query=`UPDATE notifications SET title = ?,message = ?,type = ? WHERE id = ?`;
+    db.query(query,[title,message,type,id],(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result);
+    });
+}
+
+function getNotificationByType(type,callback){
+    const query = `SELECT * FROM notifications WHERE type = ?`;
+    db.query(query,[type],(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result);
+    });
+
+}
 module.exports={
     createNotification,
     getAllNotifications,
@@ -79,5 +100,7 @@ module.exports={
     deleteNotificationById,
     markNotificationAsRead,
     getUnreadNotifications,
-    getReadNotifications
+    getReadNotifications,
+    updateNotification,
+    getNotificationByType
 };

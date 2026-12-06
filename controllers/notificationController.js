@@ -1,6 +1,22 @@
 const notificationModel = require("../models/notificationModel");
 function createNotification(req,res){
     const {recipient_id,title,message,type} = req.body;
+
+    if(!recipient_id || !title || !message || !type){
+        return res.status(400).json({
+            message:"All fields are required"
+        });
+    }
+    if(
+        String(recipient_id).trim()===""||
+        title.trim()===""||
+        message.trim()===""||
+        type.trim()===""
+    ){
+        return res.status(400).json({
+            message:"Fields cannot contain only spaces"
+        });
+    }
     notificationModel.createNotification(
         recipient_id,
         title,
@@ -114,6 +130,48 @@ function getReadNotifications(req,res){
         res.status(200).json(result);
     });
 }
+
+function updateNotification(req,res){
+    const id = req.params.id;
+    const{title,message,type}=req.body;
+
+    notificationModel.updateNotification(id,title,message,type,(err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to  update notification"
+            });
+
+        }
+        if(result.affectedRows===0){
+            return res.status(404).json({
+                message:"Notification not found"
+            });
+
+        }
+        res.status(200).json({
+            message:"Notification updated successfully"
+        });
+    }
+);
+}
+
+function getNotificationsByType(req,res){
+    const type = req.params.type;
+
+    notificationModel.getNotificationByType(type,(err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to fetch notifications"
+            });
+        }
+        if(result.length===0){
+            return res.status(404).json({
+                message:"No notifications found for this type"
+            });
+        }
+        res.status(200).json(result);
+    });
+}
 module.exports = {
     createNotification,
     getAllNotifications,
@@ -121,5 +179,7 @@ module.exports = {
     deleteNotificationById,
     markNotificationAsRead,
     getUnreadNotifications,
-    getReadNotifications
+    getReadNotifications,
+    updateNotification,
+    getNotificationsByType
 };
