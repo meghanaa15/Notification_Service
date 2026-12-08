@@ -51,11 +51,20 @@ function getAllNotifications(req,res){
 
 function getNotificationById(req,res){
     const id = req.params.id;
+
+    if(!/^[1-9]\d*$/.test(id)){
+        return res.status(400).json({
+            message:"Invalid notification ID"
+        });
+
+    }
     notificationModel.getNotificationById(id,(err,result)=>{
         if(err){
             return res.status(500).json({
-                message:"Error fetching notification"
+                message:"Failed to fetch notification",
+                error:err.message
             });
+        
         }
         if(result.length===0){
             return res.status(404).json({
@@ -65,28 +74,46 @@ function getNotificationById(req,res){
         res.status(200).json(result[0]);
 
     });
+
 }
 function deleteNotificationById(req,res){
     const id = req.params.id;
+
+    if(!/^[1-9]\d*$/.test(id)){
+        return res.status(400).json({
+            message:"Invalid notification ID"
+        });
+    }
+
     notificationModel.deleteNotificationById(id,(err,result)=>{
         if(err){
             return res.status(500).json({
-                message:"Failed to delete notification"
-            });
-        }
-        if(result.affectedRows===0){
-            return res.status(404).json({
-                message:"Notification not found"
-            });
-        }
-        res.status(200).json({
-            message:"Notification deleted successfully"
+                message:"Failed to delete notification",
+                error:err.message
         });
-    });
-}
+    }
 
+    if(result.affectedRows===0){
+        return res.status(404).json({
+            message:"Notification not found"
+        });
+    }
+
+    return res.status(200).json({
+        message:"Notification deleted successfully"
+    });
+});
+
+}
+    
 function markNotificationAsRead(req,res){
     const id = req.params.id;
+
+    if(!/^[1-9]\d*$/.test(id)){
+        return res.status(400).json({
+            message:"Invalid notification ID"
+        });
+    }
 
     notificationModel.markNotificationAsRead(id,(err,result)=>{
         if(err){
