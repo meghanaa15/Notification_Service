@@ -162,6 +162,31 @@ function updateNotification(req,res){
     const id = req.params.id;
     const{title,message,type}=req.body;
 
+    if(!/^[1-9]\d*$/.test(id)){
+        return res.status(400).json({
+            message:"Invalid notification ID"
+        });
+    }
+
+    if(!title || !message || !type){
+        return res.status(400).json({
+            message:"All fields are required"
+        });
+    }
+
+    if(
+        typeof title !== "string" ||
+        typeof message !== "string" ||
+        typeof type !== "string" ||
+        title.trim() === "" ||
+        message.trim() === "" ||
+        type.trim() === ""
+    ){
+        return res.status(400).json({
+            message:"Fields must be valid non-empty strings"
+        });
+    }
+
     notificationModel.updateNotification(id,title,message,type,(err,result)=>{
         if(err){
             return res.status(500).json({
