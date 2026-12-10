@@ -16,7 +16,11 @@ router.get("/notifications/unread",notificationController.getUnreadNotifications
 
 router.get("/notifications/read",notificationController.getReadNotifications);
 
-router.get("/notifications/type/:type",notificationController.getNotificationsByType);
+router.get("/notifications/type/",(req,res)=>{
+    return res.status(400).json({
+        message:"Notification type is required"
+    });
+});
 
 router.get("/notifications/:id",notificationController.getNotificationById);
 

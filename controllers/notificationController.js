@@ -210,7 +210,13 @@ function updateNotification(req,res){
 function getNotificationsByType(req,res){
     const type = req.params.type;
 
-    notificationModel.getNotificationByType(type,(err,result)=>{
+    if(!type || type.trim() === ""){
+        return res.status(400).json({
+            message:"Notification type is required"
+        });
+    }
+
+    notificationModel.getNotificationsByType(type,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to fetch notifications"

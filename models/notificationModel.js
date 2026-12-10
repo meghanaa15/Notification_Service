@@ -83,7 +83,7 @@ function updateNotification(id,title,message,type,callback){
     });
 }
 
-function getNotificationByType(type,callback){
+function getNotificationsByType(type,callback){
     const query = `SELECT * FROM notifications WHERE type = ?`;
     db.query(query,[type],(err,result)=>{
         if(err){
@@ -102,5 +102,5 @@ module.exports={
     getUnreadNotifications,
     getReadNotifications,
     updateNotification,
-    getNotificationByType
+    getNotificationsByType
 };
