@@ -12,14 +12,27 @@ function createNotification(recipient_id,title,message,type,callback){
 }
 
 function getAllNotifications(callback){
-         const query = `SELECT * FROM notifications`;
-         db.query(query,(err,result)=>{
-            if(err){
-                return callback(err,null);
-            }
-            callback(null,result);
-         });
+    const query = `SELECT * FROM notifications`;
+    db.query(query,(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result);
+    });
 
+}
+
+function getPaginateNotifications(limit,offset,callback){
+    const query =`SELECT * FROM notifications
+    ORDER BY created_at DESC,id DESC
+    LIMIT ? offset ?`;
+
+    db.query(query,[limit,offset],(err,result)=>{
+        if(err){
+            return callback(err,null);
+        }
+        callback(null,result)
+    });
 }
 
 function getNotificationById(id,callback){
@@ -96,6 +109,7 @@ function getNotificationsByType(type,callback){
 module.exports={
     createNotification,
     getAllNotifications,
+    getPaginateNotifications,
     getNotificationById,
     deleteNotificationById,
     markNotificationAsRead,
