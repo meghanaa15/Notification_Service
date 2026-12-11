@@ -12,6 +12,8 @@ router.put("/notifications/:id",notificationController.updateNotification);
 
 router.get("/notifications",notificationController.getAllNotifications);
 
+router.get("/notifications/paginated",notificationController.getPaginateNotifications);
+
 router.get("/notifications/unread",notificationController.getUnreadNotifications);
 
 router.get("/notifications/read",notificationController.getReadNotifications);

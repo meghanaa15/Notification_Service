@@ -49,6 +49,45 @@ function getAllNotifications(req,res){
     });
 }
 
+function getPaginateNotifications(req,res){
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
+
+    if(
+        !Number.isSafeInteger(page)||
+        !Number.isSafeInteger(limit)||
+        page<1||
+        limit<1||
+        limit>100
+    ){
+        return res.status(400).json({
+            message:"Page must be a positive integer and limit must be between 1 and 100"
+        });
+    }
+    const offset = (page-1)*limit;
+
+    if(!Number.isSafeInteger(offset)){
+        return res.status(400).json({
+            message:"Requested page is too large"
+        });
+    }
+
+    notificationModel.getPaginateNotifications(limit,offset,(err,result)=>{
+        if(err){
+            return res.status(500).json({
+                message:"Failed to fetch paginated notifications",
+                error: err.message
+            });
+        }
+        res.status(200).json({
+            currentPage: page,
+            limit: limit,
+            data: result
+        });
+    
+    });
+}
+
 function getNotificationById(req,res){
     const id = req.params.id;
 
@@ -233,6 +272,7 @@ function getNotificationsByType(req,res){
 module.exports = {
     createNotification,
     getAllNotifications,
+    getPaginateNotifications,
     getNotificationById,
     deleteNotificationById,
     markNotificationAsRead,
