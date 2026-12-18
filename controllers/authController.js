@@ -17,7 +17,7 @@ function registerUser(req,res){
         });
     }
 
-    userModel.getUserByEmail(email.trim(),async(err,result)=>{
+    userModel.getUserByEmail(email.trim().toLowerCase(),async(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Error checking user"
@@ -78,7 +78,7 @@ function registerUser(req,res){
             }
             if(result.length===0){
                 return res.status(401).json({
-                    message:"Invalid emnail or password"
+                    message:"Invalid email or password"
                 });
             }
             try{
@@ -109,6 +109,7 @@ function registerUser(req,res){
                 });
 
             }catch(error){
+                
                 return res.status(500).json({
                     message:"Login failed"
                 });

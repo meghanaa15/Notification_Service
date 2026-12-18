@@ -1,6 +1,7 @@
 const notificationModel = require("../models/notificationModel");
 function createNotification(req,res){
-    const {recipient_id,title,message,type} = req.body;
+    const recipient_id = req.user.id;
+    const {title,message,type} = req.body;
 
     if(!recipient_id || !title || !message || !type){
         return res.status(400).json({
@@ -39,7 +40,7 @@ function createNotification(req,res){
 }
 
 function getAllNotifications(req,res){
-    notificationModel.getAllNotifications((err,result)=>{
+    notificationModel.getAllNotifications(req.user.id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message: "Failed to get notifications"
@@ -72,7 +73,7 @@ function getPaginateNotifications(req,res){
         });
     }
 
-    notificationModel.getPaginateNotifications(limit,offset,(err,result)=>{
+    notificationModel.getPaginateNotifications(req.user.id,limit,offset,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to fetch paginated notifications",
@@ -97,7 +98,7 @@ function getNotificationById(req,res){
         });
 
     }
-    notificationModel.getNotificationById(id,(err,result)=>{
+    notificationModel.getNotificationById(id,req.user.id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to fetch notification",
@@ -117,6 +118,7 @@ function getNotificationById(req,res){
 }
 function deleteNotificationById(req,res){
     const id = req.params.id;
+    const recipient_id=req.user.id;
 
     if(!/^[1-9]\d*$/.test(id)){
         return res.status(400).json({
@@ -124,7 +126,7 @@ function deleteNotificationById(req,res){
         });
     }
 
-    notificationModel.deleteNotificationById(id,(err,result)=>{
+    notificationModel.deleteNotificationById(id,recipient_id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to delete notification",
@@ -146,6 +148,7 @@ function deleteNotificationById(req,res){
 }
     
 function markNotificationAsRead(req,res){
+    const recipient_id = req.user.id;
     const id = req.params.id;
 
     if(!/^[1-9]\d*$/.test(id)){
@@ -154,7 +157,7 @@ function markNotificationAsRead(req,res){
         });
     }
 
-    notificationModel.markNotificationAsRead(id,(err,result)=>{
+    notificationModel.markNotificationAsRead(id,recipient_id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to mark notification as read"
@@ -176,7 +179,7 @@ function markNotificationAsRead(req,res){
 }
 
 function getUnreadNotifications(req,res){
-    notificationModel.getUnreadNotifications((err,result)=>{
+    notificationModel.getUnreadNotifications(req.user.id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to fetch unread notifications"
@@ -187,7 +190,7 @@ function getUnreadNotifications(req,res){
 }
 
 function getReadNotifications(req,res){
-    notificationModel.getReadNotifications((err,result)=>{
+    notificationModel.getReadNotifications(req.user.id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to fetch read notifications"
@@ -226,7 +229,7 @@ function updateNotification(req,res){
         });
     }
 
-    notificationModel.updateNotification(id,title,message,type,(err,result)=>{
+    notificationModel.updateNotification(id,req.user.id,title,message,type,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to  update notification"
@@ -255,7 +258,7 @@ function getNotificationsByType(req,res){
         });
     }
 
-    notificationModel.getNotificationsByType(type,(err,result)=>{
+    notificationModel.getNotificationsByType(type,req.user.id,(err,result)=>{
         if(err){
             return res.status(500).json({
                 message:"Failed to fetch notifications"

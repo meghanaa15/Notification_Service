@@ -1,7 +1,7 @@
 const db = require("../config/db");
 
 function createUser(username,email,hashedpassword,callback){
-    const query = `INSERT INTO users(username,email,passsword)
+    const query = `INSERT INTO users(username,email,password)
     VALUES(?,?,?)`;
 
     db.query(query,[username,email,hashedpassword],(err,result)=>{

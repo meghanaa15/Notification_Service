@@ -26,6 +26,8 @@ router.get("/notifications/type/",authenticateToken,(req,res)=>{
     });
 });
 
+router.get("/notifications/type/:type",authenticateToken,notificationController.getNotificationsByType);
+
 router.get("/notifications/:id",authenticateToken,notificationController.getNotificationById);
 
 router.delete("/notifications/:id",authenticateToken,notificationController.deleteNotificationById);

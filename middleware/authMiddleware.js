@@ -8,7 +8,7 @@ function authenticateToken(req,res,next){
 
     if(!token){
         return res.status(401).json({
-            message:"Access denied.Token is required"
+            message:"Access denied. Token is required"
         });
 
     }
